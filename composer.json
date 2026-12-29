@@ -2,8 +2,10 @@
     "name": "briizpay/module-paybybank",
     "description": "BriizPay pay by bank for Magento 2: UK Open Banking payments at checkout, settled to your bank account.",
     "type": "magento2-module",
-    "license": "OSL-3.0",
-    "version": "2.0.1",
+    "license": [
+        "OSL-3.0"
+    ],
+    "version": "2.0.2",
     "support": {
         "issues": "https://github.com/cavewebs/briizpay-magento/issues",
         "source": "https://github.com/cavewebs/briizpay-magento"
@@ -27,7 +29,7 @@
         "magento/module-store": "^101.1"
     },
     "require-dev": {
-        "magento/magento-coding-standard": "^31.0",
+        "magento/magento-coding-standard": "^42.0",
         "phpunit/phpunit": "^9.5",
         "phpstan/phpstan": "^1.11",
         "bitexpert/phpstan-magento": "^0.30"
@@ -48,8 +50,21 @@
     "scripts": {
         "test": "phpunit --configuration phpunit.xml.dist",
         "phpcs": "phpcs --standard=phpcs.xml .",
+        "eqp-phpcs": "phpcs --standard=Magento2 --extensions=php,phtml --error-severity=10 --ignore-annotations --ignore=*/Test/* .",
         "phpcbf": "phpcbf --standard=phpcs.xml .",
         "phpstan": "phpstan analyse --configuration phpstan.neon.dist"
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/.gitignore",
+            "/.phpunit.result.cache",
+            "/Test",
+            "/phpcs.xml",
+            "/phpstan.neon.dist",
+            "/phpunit.xml.dist",
+            "/tmp"
+        ]
     },
     "config": {
         "allow-plugins": {

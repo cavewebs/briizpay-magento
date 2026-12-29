@@ -1,0 +1,11 @@
+# Composer archive / Marketplace zip: composer.json at the zip root,
+# without tests, git metadata, or development tooling.
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.phpunit.result.cache export-ignore
+/Test export-ignore
+/phpcs.xml export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/tmp export-ignore

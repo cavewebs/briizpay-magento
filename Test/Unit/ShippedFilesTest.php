@@ -178,9 +178,46 @@ class ShippedFilesTest extends TestCase
     {
         $composer = json_decode(self::read('composer.json'), true, 512, JSON_THROW_ON_ERROR);
 
-        self::assertSame('2.0.1', $composer['version']);
+        self::assertSame('2.0.2', $composer['version']);
         self::assertMatchesRegularExpression('/~8\\.4\\.0/', $composer['require']['php']);
         self::assertDoesNotMatchRegularExpression('/~8\\.[123]\\./', $composer['require']['php']);
+    }
+
+    /**
+     * The Commerce Marketplace zip is a Composer archive: composer.json at the
+     * root, type magento2-module, a version and licence, registration.php on
+     * the autoload, and no tests or phpcs/phpstan/phpunit config.
+     */
+    public function testTheComposerPackageMatchesMarketplaceRules(): void
+    {
+        $composer = json_decode(self::read('composer.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame('briizpay/module-paybybank', $composer['name']);
+        self::assertSame('magento2-module', $composer['type']);
+        self::assertContains('OSL-3.0', (array) $composer['license']);
+        self::assertContains('registration.php', $composer['autoload']['files']);
+        self::assertArrayHasKey('BriizPay\\PayByBank\\', $composer['autoload']['psr-4']);
+        self::assertArrayNotHasKey('source', $composer);
+        self::assertArrayNotHasKey('dist', $composer);
+        self::assertArrayNotHasKey('map', $composer['extra'] ?? []);
+        self::assertArrayNotHasKey('magento-root-dir', $composer['extra'] ?? []);
+        self::assertContains('/Test', $composer['archive']['exclude']);
+        self::assertContains('/.github', $composer['archive']['exclude']);
+        self::assertContains('/.phpunit.result.cache', $composer['archive']['exclude']);
+        self::assertContains('/tmp', $composer['archive']['exclude']);
+        $forbiddenRequires = [
+            'magento/magento2-base',
+            'magento/product-community-edition',
+            'magento/product-enterprise-edition',
+        ];
+        foreach ($forbiddenRequires as $forbidden) {
+            self::assertArrayNotHasKey($forbidden, $composer['require']);
+        }
+        foreach ($composer['require'] as $package => $constraint) {
+            if (str_starts_with((string) $package, 'magento/')) {
+                self::assertStringNotContainsString('*', (string) $constraint, $package . ' must not use *');
+            }
+        }
     }
 
     public function testTheHelpersAreWiredAsPreferences(): void

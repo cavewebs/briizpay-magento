@@ -71,8 +71,7 @@ class Onboarding
     public function benefits(): array
     {
         return [
-            // phpcs:ignore Generic.Files.LineLength -- a translatable string is one unit; splitting it hides it from i18n:collect-phrases
-            (string) __('Keep more of each sale. A flat fee rather than a percentage, so the cost does not grow with the basket.'),
+            (string) __('Keep more of each sale. There is no monthly fee.'),
             (string) __('Paid into your own bank account rather than held and settled days later.'),
             // phpcs:ignore Generic.Files.LineLength -- see above
             (string) __('Reduces your exposure to card chargebacks, because the customer authorises the payment inside their own bank.'),
@@ -125,7 +124,7 @@ class Onboarding
     public function messageText(): string
     {
         // phpcs:ignore Generic.Files.LineLength -- a translatable string is one literal; concatenating it hides it from i18n:collect-phrases
-        return (string) __('BriizPay is installed but not connected. Take payments straight into your own bank account for a flat fee instead of a percentage of every sale, alongside the cards you already take.');
+        return (string) __('BriizPay is installed but not connected. Take payments straight into your own bank account, alongside the cards you already take.');
     }
 
     /** Translated when Magento is loaded, as Model/LineItems.php does. */

@@ -81,7 +81,7 @@ jobs:
           cd "$TOOLS_DIR"
           composer init --no-interaction --name=briizpay/ci-tools
           composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-          composer require --no-interaction --no-progress magento/magento-coding-standard:^31.0
+          composer require --no-interaction --no-progress magento/magento-coding-standard:^42.0
           # What the dealerdirect plugin would do, done explicitly. The plugin
           # is not trusted to have run, and the Magento standard extends
           # PHPCompatibility, so phpcs fatals on a missing sniff class without
