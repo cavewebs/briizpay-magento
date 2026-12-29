@@ -24,8 +24,10 @@ merge, then tag `vX.Y.Z` on that commit.
   `composer archive` produces a zip with `composer.json` at the root and no
   development files.
 - Development coding-standard constraint is `magento/magento-coding-standard`
-  `^42.0` (PHP 8.4 and 8.5). CI uses the same constraint. `composer eqp-phpcs`
-  runs the Magento2 standard the way the Extension Quality Program does.
+  `^42.0` (PHP 8.4 and 8.5). CI uses the same constraint and registers
+  `magento/php-compatibility-fork` (the path v31 used no longer exists).
+  `composer eqp-phpcs` runs the Magento2 standard the way the Extension
+  Quality Program does.
 
 ## [2.0.1] - 2026-11-18
 
