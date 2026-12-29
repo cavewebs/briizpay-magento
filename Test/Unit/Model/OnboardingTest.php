@@ -172,6 +172,14 @@ class OnboardingTest extends TestCase
     {
         return [
             'no transaction fees' => ['/no transaction fees/i', 'every plan has a per-payment fee'],
+            'flat fee rather than a percentage' => [
+                '/flat fee rather than a percentage/i',
+                'the per-payment fee is a percentage of the payment',
+            ],
+            'flat fee instead of a percentage' => [
+                '/flat fee instead of a percentage/i',
+                'the per-payment fee is a percentage of the payment',
+            ],
             'no chargebacks' => ['/no chargebacks/i', 'bank payment disputes exist'],
             'irreversible' => ['/irreversible/i', 'APP reimbursement rules'],
             'instantly' => ['/\binstantly\b/i', 'settlement is usually within seconds, not instant'],

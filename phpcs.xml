@@ -6,6 +6,11 @@
   Magento2 is the full standard magento/magento-coding-standard ships. Nothing
   is switched off wholesale: every exception below is scoped to a path and
   carries the reason, so it reads as a decision rather than a silence.
+
+  The Commerce Marketplace EQP run is different: Magento2 standard, php and
+  phtml only, error severity 10, annotations ignored, Test/ not in the zip.
+  Only severity 10 errors block listing. composer eqp-phpcs is that command.
+  phpcs:ignore comments do not hide EQP findings.
 -->
 <ruleset name="BriizPay_PayByBank">
     <description>Magento 2 coding standard for the BriizPay pay by bank module.</description>

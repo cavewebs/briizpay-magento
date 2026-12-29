@@ -11,6 +11,24 @@ merge, then tag `vX.Y.Z` on that commit.
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-29
+
+### Changed
+
+- First-run admin copy no longer describes BriizPay as a flat fee rather than a
+  percentage. There is no monthly fee. The per-payment rate is a percentage of
+  the payment.
+- `composer.json` `license` is an array (`OSL-3.0`) and `version` is 2.0.2, as
+  the Commerce Marketplace package check expects. Tests, GitHub workflows and
+  phpcs/phpstan/phpunit config are listed under `archive.exclude` so
+  `composer archive` produces a zip with `composer.json` at the root and no
+  development files.
+- Development coding-standard constraint is `magento/magento-coding-standard`
+  `^42.0` (PHP 8.4 and 8.5). CI uses the same constraint and registers
+  `magento/php-compatibility-fork` (the path v31 used no longer exists).
+  `composer eqp-phpcs` runs the Magento2 standard the way the Extension
+  Quality Program does.
+
 ## [2.0.1] - 2026-11-18
 
 ### Fixed

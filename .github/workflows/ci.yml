@@ -81,13 +81,13 @@ jobs:
           cd "$TOOLS_DIR"
           composer init --no-interaction --name=briizpay/ci-tools
           composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-          composer require --no-interaction --no-progress magento/magento-coding-standard:^31.0
+          composer require --no-interaction --no-progress magento/magento-coding-standard:^42.0
           # What the dealerdirect plugin would do, done explicitly. The plugin
-          # is not trusted to have run, and the Magento standard extends
-          # PHPCompatibility, so phpcs fatals on a missing sniff class without
-          # both paths registered.
+          # is not trusted to have run. Magento coding-standard 42 ships
+          # magento/php-compatibility-fork (not phpcompatibility/php-compatibility)
+          # and needs phpcsutils on the path as well.
           ./vendor/bin/phpcs --config-set installed_paths \
-            "$TOOLS_DIR/vendor/magento/magento-coding-standard,$TOOLS_DIR/vendor/phpcompatibility/php-compatibility"
+            "$TOOLS_DIR/vendor/magento/magento-coding-standard,$TOOLS_DIR/vendor/magento/php-compatibility-fork,$TOOLS_DIR/vendor/phpcsstandards/phpcsutils"
           ./vendor/bin/phpcs -i
 
       # Errors fail the build. The ruleset in phpcs.xml names every exception

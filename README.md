@@ -103,6 +103,16 @@ Packagist reads the version from git tags. `composer.json` also includes
 `version`, because the Adobe Commerce Marketplace requires it, so the two must
 agree: set `version`, merge, then tag `vX.Y.Z` on that commit.
 
+The Marketplace upload is a Composer archive (`composer.json` at the zip root,
+no `.git`, tests or phpcs/phpstan/phpunit files). Build it from the module root:
+
+```bash
+composer archive --format=zip --file=briizpay-module-paybybank-2.0.2
+```
+
+That uses `archive.exclude` in `composer.json` and `.gitattributes`. Do not
+upload a git checkout zip.
+
 ## Configure
 
 1. In the BriizPay dashboard, open **Integrations, Magento**, enter the store's
@@ -193,7 +203,8 @@ Three gates, all runnable by anyone with the repository.
 
 ```bash
 composer test      # PHPUnit
-composer phpcs     # the Magento coding standard
+composer phpcs     # the Magento coding standard (phpcs.xml)
+composer eqp-phpcs # Magento2 as the Extension Quality Program runs it
 composer phpstan   # static analysis at level 6 (needs a store, see below)
 ```
 
@@ -225,7 +236,10 @@ against a Mage-OS testbed and the BriizPay test environment.
 ### Coding standard
 
 `phpcs.xml` is the full `Magento2` standard. It passes with no errors and no
-warnings.
+warnings. The Marketplace EQP run is `composer eqp-phpcs`: `--standard=Magento2`,
+`--error-severity=10`, `--ignore-annotations`, production files only. Errors
+there block listing. Severity 5 PHPDoc warnings remain by design (typed
+signatures, see `phpcs.xml`).
 
 Four things are excluded, each scoped and with its reason in the file: docblocks
 that would restate a typed signature, line length in XML, static methods on
