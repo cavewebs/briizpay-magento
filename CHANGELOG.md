@@ -11,6 +11,12 @@ merge, then tag `vX.Y.Z` on that commit.
 
 ## [Unreleased]
 
+### Fixed
+
+- When BriizPay cannot confirm a refund, the order comment now asks you to
+  check the payment before refunding again. It used to ask you to record the
+  refund in the dashboard, which for a card payment sends a second refund.
+
 ## [2.0.1] - 2026-11-18
 
 ### Fixed

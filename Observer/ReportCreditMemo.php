@@ -96,10 +96,10 @@ class ReportCreditMemo implements ObserverInterface
             );
         } catch (ApiException $e) {
             // The credit memo exists in Magento either way, which is what the
-            // admin asked for. The comment is how they learn the two sides
-            // disagree and can put it right.
+            // admin asked for. BriizPay sends card refunds itself, so after a
+            // timeout the money may have gone: the comment says check, not redo.
             // phpcs:ignore Generic.Files.LineLength -- a translatable string is one literal; splitting it hides it from i18n:collect-phrases
-            $message = __('BriizPay could not record this refund (%1). Record it in your BriizPay dashboard so your records match.', $e->getMessage());
+            $message = __('BriizPay could not confirm this refund (%1). Check the payment in your BriizPay dashboard before refunding again, or the customer could be paid twice.', $e->getMessage());
             $order->addCommentToStatusHistory((string) $message);
             $this->logger->error(
                 '[BriizPay] Could not report credit memo for order '
