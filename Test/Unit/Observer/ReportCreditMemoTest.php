@@ -281,7 +281,9 @@ class ReportCreditMemoTest extends TestCase
 
         $observer->execute($this->observerFor());
 
-        self::assertStringContainsString('could not record this refund', implode(' ', $this->comments));
+        $said = implode(' ', $this->comments);
+        self::assertStringContainsString('could not confirm this refund', $said);
+        self::assertStringContainsString('before refunding again', $said);
     }
 
     /**
